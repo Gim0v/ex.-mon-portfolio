@@ -1,0 +1,200 @@
+<!--
+Fichier: index.html
+Type: site HTML/CSS/JS "one-file" portfolio cinÃ©matographique
+Instructions:
+- Remplace les fichiers video/hero.mp4 et images/* par tes propres fichiers.
+- Pour activer le formulaire, remplace FORMSPREE_ENDPOINT par ton endpoint Formspree ou un autre service.
+- Tu peux dÃ©ployer tel quel sur Netlify / Vercel / Cloudflare Pages / GitHub Pages.
+-->
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — CinÃ©matographique</title>
+  <meta name="description" content="Portfolio vidÃ©o & photo au style cinÃ©matographique" />
+  <style>
+    /* Reset minimal */
+    :root{--accent:#e07a3c;--bg:#0b0b0c;--muted:#9aa3ad;--glass:rgba(255,255,255,0.06)}
+    *{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:#eaeaea;background:linear-gradient(180deg,#060608 0%, #0f0f11 100%);-webkit-font-smoothing:antialiased}
+
+    /* Hero */
+    .hero{position:relative;height:92vh;min-height:560px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.02) saturate(1.05) brightness(0.62)}
+    .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,3,3,0.35),rgba(3,3,3,0.6))}
+    .container{position:relative;z-index:2;width:100%;max-width:1200px;padding:0 24px}
+    .headline{display:flex;gap:28px;align-items:flex-start}
+    .title{font-size:clamp(28px,5vw,48px);line-height:1.02;font-weight:700;letter-spacing:-0.02em;margin:0}
+    .subtitle{color:var(--muted);margin-top:12px;font-size:14px}
+
+    /* CTA */
+    .cta{margin-top:22px;display:flex;gap:12px}
+    .btn{background:var(--accent);color:#071018;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:600}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.07);color:#eaeaea}
+
+    /* Nav small */
+    nav{position:fixed;top:18px;left:24px;z-index:30}
+    nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px;background:rgba(0,0,0,0.25)}
+
+    /* Projects grid */
+    .section{padding:56px 24px}
+    h2.section-title{color:#fff;margin:0 0 22px;font-size:20px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(0,0,0,0.08));border-radius:12px;overflow:hidden;position:relative}
+    .card img{width:100%;height:220px;object-fit:cover;display:block}
+    .card .meta{padding:12px}
+    .card .meta h3{margin:0;font-size:16px}
+    .card .meta p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    /* Lightbox */
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.9);display:none;align-items:center;justify-content:center;z-index:60}
+    .lightbox.active{display:flex}
+    .lightbox video,.lightbox img{max-width:90%;max-height:85%;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+    .lb-close{position:absolute;top:28px;right:28px;color:#fff;font-size:20px;background:var(--glass);padding:10px;border-radius:8px}
+
+    /* Footer / contact */
+    footer{padding:40px 24px;background:#070708;color:var(--muted);display:flex;gap:40px;flex-wrap:wrap}
+    .contact{min-width:320px}
+    form input,form textarea{width:100%;padding:10px;background:#0b0b0c;border:1px solid rgba(255,255,255,0.04);color:#fff;border-radius:8px;margin-bottom:8px}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* Responsive */
+    @media(max-width:920px){.grid{grid-template-columns:repeat(2,1fr)}.hero{min-height:520px}}
+    @media(max-width:640px){.grid{grid-template-columns:1fr}.headline{flex-direction:column;align-items:flex-start}.hero{min-height:420px}.title{font-size:28px}}
+
+  </style>
+</head>
+<body>
+  <nav><a href="#portfolio">Portfolio</a></nav>
+
+  <header class="hero" id="hero">
+    <video autoplay muted loop playsinline poster="images/hero.jpg">
+      <source src="video/hero.mp4" type="video/mp4">
+      <!-- fallback image if video not supported -->
+    </video>
+
+    <div class="container">
+      <div class="headline">
+        <div>
+          <h1 class="title">Ton Nom — Réalisateur & Photographe</h1>
+          <p class="subtitle">Images cinématographiques — trailers, clips, photographie éditoriale. Basé en France. Disponibilité: projets & commandes.</p>
+          <div class="cta">
+            <a class="btn" href="#portfolio">Voir le portfolio</a>
+            <a class="btn ghost" href="#contact">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="portfolio">
+      <div class="container">
+        <h2 class="section-title">Projets récents</h2>
+        <div class="grid">
+          <!-- Card 1 (video) -->
+          <article class="card" data-type="video" data-src="video/project1.mp4">
+            <img src="images/thumb1.jpg" alt="Project 1 thumbnail" loading="lazy">
+            <div class="meta">
+              <h3>Projet 1 — Trailer</h3>
+              <p class="small">Durée 1:24 — Festival</p>
+            </div>
+          </article>
+
+          <!-- Card 2 (image) -->
+          <article class="card" data-type="image" data-src="images/photo2-large.jpg">
+            <img src="images/thumb2.jpg" alt="Photo 2" loading="lazy">
+            <div class="meta">
+              <h3>Session éditoriale</h3>
+              <p class="small">Photographie mode — Grenoble</p>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card" data-type="video" data-src="video/project3.mp4">
+            <img src="images/thumb3.jpg" alt="Project 3" loading="lazy">
+            <div class="meta">
+              <h3>Clip musical</h3>
+              <p class="small">Artiste — 2024</p>
+            </div>
+          </article>
+
+          <!-- Add more cards as needed -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-hidden="true">
+    <button class="lb-close" id="lb-close">✕</button>
+    <div id="lb-media"></div>
+  </div>
+
+  <footer id="contact">
+    <div class="container" style="display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap">
+      <div class="contact">
+        <h3 style="color:#fff;margin:0 0 8px">Contact</h3>
+        <p class="small">Pour devis, collab ou projections — envoie un message.</p>
+        <form id="contact-form" action="https://formspree.io/f/FORMSPREE_ENDPOINT" method="POST">
+          <input type="text" name="name" placeholder="Ton nom" required>
+          <input type="email" name="email" placeholder="Ton email" required>
+          <textarea name="message" rows="5" placeholder="Ton message" required></textarea>
+          <button class="btn" type="submit">Envoyer</button>
+        </form>
+      </div>
+
+      <div style="min-width:280px;">
+        <h3 style="color:#fff;margin:0 0 8px">À propos</h3>
+        <p class="small">Portfolio cinématographique — trailers, clips, photoreportage. Basé près de Grenoble. Matériel: Sony a6400, stabilisateur, lumières, etc.</p>
+        <p class="small" style="margin-top:8px">Suivez: @tonhandle — Licence: images personnelles</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Lightbox behavior
+    const cards = document.querySelectorAll('.card');
+    const lightbox = document.getElementById('lightbox');
+    const lbMedia = document.getElementById('lb-media');
+    const lbClose = document.getElementById('lb-close');
+
+    function openLightbox(type, src){
+      lbMedia.innerHTML = '';
+      if(type === 'video'){
+        const v = document.createElement('video');
+        v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true;
+        lbMedia.appendChild(v);
+      } else {
+        const i = document.createElement('img');
+        i.src = src; i.alt = '';
+        lbMedia.appendChild(i);
+      }
+      lightbox.classList.add('active');
+      lightbox.setAttribute('aria-hidden','false');
+    }
+
+    function closeLightbox(){
+      lightbox.classList.remove('active');
+      lightbox.setAttribute('aria-hidden','true');
+      lbMedia.innerHTML = '';
+    }
+
+    cards.forEach(card => {
+      card.addEventListener('click', ()=>{
+        const type = card.dataset.type;
+        const src = card.dataset.src;
+        openLightbox(type, src);
+      });
+    });
+
+    lbClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) closeLightbox(); });
+
+    // Accessibility: close on Esc
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeLightbox(); });
+
+  </script>
+</body>
+</html>
